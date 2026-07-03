@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON BREAKER // CYBERPUNK EDITION</title>
+  <!-- Google Fonts for futuristic Sci-Fi UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <div class="scanlines"></div>
+
+  <div id="game-container">
+    <!-- HUD Panel (Heads-Up Display) -->
+    <header id="hud" class="glass-panel">
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score-val" class="hud-value neon-blue">000000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COMBO</span>
+        <span id="combo-val" class="hud-value neon-pink">x0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">STAGE</span>
+        <span id="stage-val" class="hud-value neon-cyan">1</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SHIELD</span>
+        <div id="lives-container" class="hud-value">
+          <!-- Lives will be rendered as neon icons dynamically -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas Wrapper with Screen Shake Effect class -->
+    <div id="canvas-wrapper">
+      <canvas id="game-canvas" width="800" height="600"></canvas>
+
+      <!-- Start Screen Overlay -->
+      <div id="start-screen" class="screen-overlay active">
+        <div class="glitch-title" data-text="NEON BREAKER">NEON BREAKER</div>
+        <p class="subtitle">CYBERPUNK BLOCK DESTROYER</p>
+        
+        <div class="menu-box glass-panel">
+          <div class="instruction-grid">
+            <div class="inst-item">
+              <span class="key">← / →</span> or <span class="key">MOUSE</span>
+              <span class="desc">MOVE PADDLE</span>
+            </div>
+            <div class="inst-item">
+              <span class="key">SPACE</span> or <span class="key">CLICK</span>
+              <span class="desc">LAUNCH BALL / SHOOT LASER</span>
+            </div>
+            <div class="inst-item">
+              <span class="key">P</span> or <span class="key">ESC</span>
+              <span class="desc">PAUSE GAME</span>
+            </div>
+          </div>
+          
+          <button id="start-btn" class="cyber-btn">
+            <span class="btn-text">INITIALIZE SYSTEM</span>
+            <span class="btn-glow"></span>
+          </button>
+
+          <div class="audio-toggle-container">
+            <label class="switch">
+              <input type="checkbox" id="audio-toggle" checked>
+              <span class="slider round"></span>
+            </label>
+            <span class="audio-label">ENABLE AUDIO SYNTHESIZER</span>
+          </div>
+        </div>
+        
+        <div class="highscore-container">
+          HIGH SCORE: <span id="highscore-val" class="neon-yellow">000000</span>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="gameover-screen" class="screen-overlay">
+        <div class="glitch-title red-glitch" data-text="SYSTEM FAILURE">SYSTEM FAILURE</div>
+        <p class="subtitle red-text">CONNECTION TERMINATED</p>
+        
+        <div class="stats-box glass-panel">
+          <div class="stat-row">
+            <span>FINAL SCORE:</span>
+            <span id="final-score" class="neon-blue">0</span>
+          </div>
+          <div class="stat-row">
+            <span>MAX COMBO:</span>
+            <span id="max-combo" class="neon-pink">x0</span>
+          </div>
+          <div class="stat-row">
+            <span>STAGE REACHED:</span>
+            <span id="final-stage" class="neon-cyan">0</span>
+          </div>
+          <button id="restart-btn" class="cyber-btn red-btn">
+            <span class="btn-text">REBOOT SYSTEM</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage Clear Screen Overlay -->
+      <div id="clear-screen" class="screen-overlay">
+        <div class="glitch-title green-glitch" data-text="STAGE CLEAR">STAGE CLEAR</div>
+        <p class="subtitle green-text">SYSTEM INTEGRIFIED</p>
+        
+        <div class="stats-box glass-panel">
+          <div class="stat-row">
+            <span>STAGE COMPLETED:</span>
+            <span id="clear-stage" class="neon-cyan">1</span>
+          </div>
+          <div class="stat-row">
+            <span>BONUS POINTS:</span>
+            <span id="bonus-val" class="neon-yellow">+1000</span>
+          </div>
+          <button id="next-btn" class="cyber-btn green-btn">
+            <span class="btn-text">ACCESS NEXT LEVEL</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-screen" class="screen-overlay">
+        <div class="glitch-title" data-text="SYSTEM PAUSED">SYSTEM PAUSED</div>
+        <p class="subtitle">EXECUTION SUSPENDED</p>
+        <p class="blink-text">PRESS 'P' OR 'ESC' TO RESUME</p>
+      </div>
+
+      <!-- Active Powerups HUD inside Canvas Overlay -->
+      <div id="active-powerups">
+        <!-- Will display current active powerups (e.g. Laser, Multiball) -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
